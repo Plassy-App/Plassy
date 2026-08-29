@@ -1,25 +1,10 @@
 version: 2
 updates:
+  # Umbrella repo only — submodule package.json files live in separate private repos
+  # and Dependabot cannot shallow-clone them from here without org-wide access.
+  # Configure bun updates in each submodule repository instead.
   - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
-
-  - package-ecosystem: bun
-    directory: /plassy-app
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 10
-
-  - package-ecosystem: bun
-    directory: /plassy-backend
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 10
-
-  - package-ecosystem: bun
-    directory: /plassy-contracts
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
